@@ -26,3 +26,16 @@ nav{flex-wrap:wrap;justify-content:flex-end;gap:8px 20px}nav a{font-size:14px}.d
   background: #ffffffa8;
   font-weight: bold;
 }
+
+.brand { white-space: nowrap; font-size: clamp(21px, 3vw, 34px); }
+.roles { list-style: none; padding: 0; }
+.roles li { display: flex; gap: 16px; align-items: flex-start; padding: 15px 0; border-bottom: 1px solid #e6dfe8; }
+.roles img, .roles span { width: 32px; height: 32px; object-fit: contain; margin-top: 5px; }
+.roles span { text-align: center; background: #eee6f6; border-radius: 6px; }
+.roles h3, .project h3, .bio h3, .honors h3 { font-size: 23px; margin: 5px 0; }
+.roles p { margin: 5px 0; }
+.project, .bio { padding: 20px 0 6px; }
+.honors { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,290px),1fr)); gap: 28px; }
+.honors ul { padding-left: 1.2em; }
+.honors li { margin-bottom: 8px; }
+#research hr { border: 0; border-top: 1px solid #ddd6df; margin: 36px 0; }
