@@ -15,14 +15,15 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=5" />
   </head>
   <body>
     <header>
-      <a class="brand" aria-label="JH, Juli Huang home" href="#about">JH</a>
+      <a class="brand" href="#about">Juli Huang</a>
       <nav>
         <a href="#research">Research</a><a href="#projects">Projects</a
-        ><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        ><a href="#experience">Experience</a><a href="#awards">Awards</a
+        ><a href="#contact">Contact</a>
       </nav>
     </header>
     <main>
@@ -35,24 +36,91 @@
             I also check whether multi-agent systems keep following instructions
             across turns.
           </p>
+          <small>Stanford University · AI &amp; Computer Science</small>
           <small
-            >Stanford University · BS + MS in AI &amp; CS · June 2028</small
+            >Bachelor’s · June 2027 &nbsp; / &nbsp; Master’s · June 2028</small
           >
-          <div class="profiles">
-            <a href="https://scholar.google.com/citations?user=RNblwp0AAAAJ"
-              >Google Scholar</a
-            ><a href="https://github.com/TheClassicTechno">GitHub</a
-            ><a href="https://www.linkedin.com/in/juliahuang-/">LinkedIn</a
-            ><a href="mailto:julih@stanford.edu">Email</a>
+          <div class="profiles" role="group" aria-label="Profiles and email">
+            <a href="https://github.com/TheClassicTechno"
+              ><img
+                src="assets/github.svg"
+                width="18"
+                height="18"
+                alt=""
+              />GitHub</a
+            ><a href="https://x.com/juli_huang7"
+              ><img src="assets/x.svg" width="18" height="18" alt="" />X</a
+            ><a href="mailto:julih@stanford.edu"
+              ><img
+                src="assets/email.svg"
+                width="18"
+                height="18"
+                alt=""
+              />Email</a
+            ><a href="https://scholar.google.com/citations?user=RNblwp0AAAAJ"
+              ><img
+                src="assets/googlescholar.svg"
+                width="18"
+                height="18"
+                alt=""
+              />Google Scholar</a
+            ><a href="https://www.linkedin.com/in/juliahuang-/"
+              ><img
+                src="assets/linkedin.svg"
+                width="18"
+                height="18"
+                alt=""
+              />LinkedIn</a
+            ><a href="https://openreview.net/profile?id=~Juli_Huang1"
+              ><img
+                src="assets/openreview.svg"
+                width="18"
+                height="18"
+                alt=""
+              />OpenReview</a
+            ><a href="https://medium.com/@technojules"
+              ><img
+                src="assets/medium.svg"
+                width="18"
+                height="18"
+                alt=""
+              />Medium</a
+            ><a href="https://julihuang.substack.com/"
+              ><img
+                src="assets/substack.svg"
+                width="18"
+                height="18"
+                alt=""
+              />Substack</a
+            ><a href="https://devpost.com/technojules"
+              ><img
+                src="assets/devpost.svg"
+                width="18"
+                height="18"
+                alt=""
+              />Devpost</a
+            >
           </div>
         </div>
-        <img src="assets/orbit.svg" alt="" width="500" height="350" />
+        <div class="artwork">
+          <img
+            class="flower"
+            src="assets/blossoms.jpg"
+            alt=""
+            width="1500"
+            height="1875"
+          />
+          <img src="assets/orbit.svg" alt="" width="500" height="350" />
+        </div>
       </section>
       <section id="research" class="split">
         <h2>Current lab work</h2>
         <div>
           <article>
-            <h3>Harvard Medical School</h3>
+            <h3 class="with-logo">
+              <img src="logos/hms.svg" width="34" height="34" alt="" />Harvard
+              Medical School
+            </h3>
             <p>
               I work with Professors
               <a
@@ -71,7 +139,14 @@
             </p>
           </article>
           <article>
-            <h3>Stanford Student Robotics · HARP</h3>
+            <h3 class="with-logo">
+              <img
+                src="logos/stanford.png"
+                width="34"
+                height="34"
+                alt=""
+              />Stanford Student Robotics · HARP
+            </h3>
             <p>
               I train humanoid robots to reproduce human dance movements. Across
               3,072 simulation trials, safety-constrained reinforcement learning
@@ -248,16 +323,10 @@
       </section>
       <section id="projects">
         <h2>Course &amp; personal projects</h2>
-        <details>
-          <summary>
-            <small>2026</small
-            ><span
-              >Hospital delivery robots<span class="preview"
-                >Planning under uncertainty in 126,000 simulations</span
-              ></span
-            ><small>Stanford CS238</small>
-          </summary>
+        <article class="split">
+          <small>2026 · Stanford CS238</small>
           <div>
+            <h3>Hospital delivery robots</h3>
             <p>
               When should a robot recheck a delivery request before boarding an
               elevator? I built the hospital simulator and modeled how the robot
@@ -275,17 +344,11 @@
               >Methods & results</a
             >
           </div>
-        </details>
-        <details>
-          <summary>
-            <small>2026</small
-            ><span
-              >Medical QA sycophancy<span class="preview"
-                >Supervised fine-tuning and reinforcement learning</span
-              ></span
-            ><small>Stanford CS224N</small>
-          </summary>
+        </article>
+        <article class="split">
+          <small>2026 · Stanford CS224N</small>
           <div>
+            <h3>Medical QA sycophancy</h3>
             <p>
               My team studied how reward design affects a model’s willingness to
               agree with a patient who challenges its answer. We compared
@@ -301,17 +364,11 @@
               >Code</a
             >
           </div>
-        </details>
-        <details>
-          <summary>
-            <small>2025</small
-            ><span
-              >Options mispricing<span class="preview"
-                >Kernel PCA, SVMs and ensembles for AAPL options</span
-              ></span
-            ><small>Stanford CS229</small>
-          </summary>
+        </article>
+        <article class="split">
+          <small>2025 · Stanford CS229</small>
           <div>
+            <h3>Options mispricing</h3>
             <p>
               I led a three-person team comparing kernel PCA, SVMs and ensemble
               models on AAPL options. Our paper appeared in volume 3 of
@@ -326,17 +383,11 @@
               >Paper in Machina, issue 3</a
             >
           </div>
-        </details>
-        <details>
-          <summary>
-            <small>2025</small
-            ><span
-              >VisionGuard<span class="preview"
-                >Driver behavior analysis with vision-language models</span
-              ></span
-            ><small>TreeHacks</small>
-          </summary>
+        </article>
+        <article class="split">
+          <small>2025 · TreeHacks</small>
           <div>
+            <h3>VisionGuard</h3>
             <p>
               My team used vision-language models to interpret driver behavior
               in video footage. We won the Tesla Autonomy Grand Prize at
@@ -352,7 +403,7 @@
               >Team write-up & demo</a
             >
           </div>
-        </details>
+        </article>
       </section>
       <section id="experience">
         <h2>Industry internships</h2>
@@ -360,7 +411,10 @@
           <li class="split">
             <small>Jul – Sep 2026</small>
             <div>
-              <h3>Waymo · Event Response</h3>
+              <h3 class="with-logo">
+                <img src="logos/waymo.png" width="34" height="34" alt="" />Waymo
+                · Event Response
+              </h3>
               <p>
                 Deployed a Gemini agent for vehicle incident triage and built
                 checks to ground its reports in incident records and regulatory
@@ -371,7 +425,10 @@
           <li class="split">
             <small>Apr – Jul 2026</small>
             <div>
-              <h3>Apple · CoreMotion</h3>
+              <h3 class="with-logo">
+                <img src="logos/apple.png" width="34" height="34" alt="" />Apple
+                · CoreMotion
+              </h3>
               <p>
                 Fine-tuned on-device motion models for wheelchair users using
                 over eight hours of wearable sensor data, improving tracking
@@ -392,7 +449,10 @@
           <li class="split">
             <small>Sep – Nov 2025</small>
             <div>
-              <h3>Uber · Financial Risk Management</h3>
+              <h3 class="with-logo">
+                <img src="logos/uber.png" width="34" height="34" alt="" />Uber ·
+                Financial Risk Management
+              </h3>
               <p>
                 Built a Flink SQL pipeline and Go service that turned payment
                 events into follow-up tasks, with retries for failed events.
@@ -402,7 +462,10 @@
           <li class="split">
             <small>Summer 2025</small>
             <div>
-              <h3>Apple · Safari Networking</h3>
+              <h3 class="with-logo">
+                <img src="logos/apple.png" width="34" height="34" alt="" />Apple
+                · Safari Networking
+              </h3>
               <p>
                 As a software engineering intern, I worked on Safari networking
                 and made open-source contributions to WebKit.
@@ -412,7 +475,14 @@
           <li class="split">
             <small>Jun – Sep 2024</small>
             <div>
-              <h3>Google · Ads Finance</h3>
+              <h3 class="with-logo">
+                <img
+                  src="logos/google.png"
+                  width="34"
+                  height="34"
+                  alt=""
+                />Google · Ads Finance
+              </h3>
               <p>
                 Built and tested nine C++ spam-detection features and improved
                 Python and MySQL processing for customer data.
@@ -423,8 +493,8 @@
       </section>
       <section id="awards">
         <h2>Awards &amp; recognition</h2>
-        <details>
-          <summary>Quant trading</summary>
+        <article class="split">
+          <h3>Quant trading</h3>
           <ul>
             <li>
               UChicago Trading Competition · first overall among 162
@@ -448,9 +518,9 @@
               manual trading.
             </li>
           </ul>
-        </details>
-        <details>
-          <summary>Engineering & hackathons</summary>
+        </article>
+        <article class="split">
+          <h3>Engineering & hackathons</h3>
           <ul>
             <li>
               TreeHacks · Tesla Autonomy Grand Prize, top three of 260+ teams.
@@ -477,9 +547,9 @@
               top 27%.
             </li>
           </ul>
-        </details>
-        <details>
-          <summary>Research</summary>
+        </article>
+        <article class="split">
+          <h3>Research</h3>
           <ul>
             <li>
               STEAMz at Schoolcraft College · first-place STEM/AI poster and
@@ -504,9 +574,9 @@
               $200 in GPU credits.
             </li>
           </ul>
-        </details>
-        <details>
-          <summary>Academics & service</summary>
+        </article>
+        <article class="split">
+          <h3>Academics & service</h3>
           <ul>
             <li>
               National Merit finalist and Coca-Cola Scholars finalist (top 300).
@@ -528,9 +598,9 @@
               selection.
             </li>
           </ul>
-        </details>
-        <details>
-          <summary>Classical piano</summary>
+        </article>
+        <article class="split">
+          <h3>Classical piano</h3>
           <ul>
             <li>
               First prizes at Vivo International, Crescendo International and
@@ -550,9 +620,9 @@
               average jury score of 93/100.
             </li>
           </ul>
-        </details>
-        <details>
-          <summary>Poker, chess & games</summary>
+        </article>
+        <article class="split">
+          <h3>Poker, chess & games</h3>
           <ul>
             <li>
               Stanford–Berkeley Poker Tournament · 14th of 150+ and
@@ -576,7 +646,7 @@
               Elite Division.
             </li>
           </ul>
-        </details>
+        </article>
       </section>
       <aside class="split">
         <h3>Coursework & interests</h3>

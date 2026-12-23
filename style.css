@@ -23,10 +23,12 @@
   font-display: swap;
 }
 :root {
-  --paper: #faf9f6;
+  --pink: #ffdfec;
+  --lavender: #ebe2ff;
+  --blue: #d9edff;
   --ink: #191923;
   --accent: #394bb7;
-  --rule: #d7d6d8;
+  --rule: #bdb3cc;
   --muted: #555361;
   --motion: 150ms cubic-bezier(0.2, 0, 0, 1);
   --rail: 32%;
@@ -41,7 +43,8 @@
 body {
   margin: auto;
   width: min(1100px, 88%);
-  background: var(--paper);
+  background: var(--lavender)
+    linear-gradient(115deg, var(--pink), var(--lavender) 49%, var(--blue)) fixed;
   color: var(--ink);
   font:
     16px/1.6 "DM Sans",
@@ -69,9 +72,7 @@ a {
     color var(--motion),
     text-decoration-color var(--motion);
 }
-a:hover,
-summary:hover,
-summary:focus-visible {
+a:hover {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
@@ -87,9 +88,9 @@ header a,
 }
 .brand {
   font:
-    italic 500 34px/1 Newsreader,
+    500 28px/1 Newsreader,
     serif;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.03em;
   padding-top: 6px;
 }
 #about {
@@ -98,14 +99,31 @@ header a,
   align-items: center;
   padding: clamp(48px, 6vw, 84px) 0;
 }
-#about img {
+.artwork {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  grid-template-rows: 100%;
+  aspect-ratio: 1.65;
+  align-items: center;
+}
+.artwork .flower {
+  height: 100%;
+  object-fit: cover;
+  object-position: 53% 100%;
+  transform: translateY(-14%);
+  clip-path: inset(0 0 4%);
+  filter: brightness(1.27) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+.artwork img {
+  display: block;
+  min-width: 0;
   width: 100%;
   height: auto;
 }
 h1,
 h2,
-h3,
-summary {
+h3 {
   font:
     400 30px/1.13 Newsreader,
     Georgia,
@@ -156,7 +174,7 @@ small {
   align-items: center;
   gap: 6px;
 }
-.profiles a:after {
+footer .profiles a:after {
   content: "";
   width: 13px;
   height: 13px;
@@ -181,8 +199,7 @@ aside h3 {
 }
 article + article,
 .roles li,
-details,
-#publications article {
+section > article {
   border-top: 1px solid var(--rule);
 }
 #research article + article {
@@ -193,11 +210,11 @@ details,
 #contact a {
   color: var(--accent);
 }
-#publications article,
+section > article,
 .roles li {
   padding: 30px 0;
 }
-#publications article:last-child,
+section > article:last-child,
 .roles li:last-child {
   padding-bottom: 0;
 }
@@ -206,79 +223,37 @@ small span {
   margin-top: 10px;
   color: var(--accent);
 }
+#about .profiles {
+  gap: 8px 20px;
+  margin-right: 5%;
+}
+#about .profiles a {
+  min-height: 32px;
+  font-size: 14px;
+}
+.with-logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.with-logo img {
+  flex: none;
+  object-fit: contain;
+}
 article div div,
-details > div {
+#projects article a {
   font-size: 15px;
   color: var(--accent);
 }
 article div div {
   margin-top: 14px;
 }
-details > div p {
-  font-size: 16px;
+#awards ul {
+  margin: 0;
+  padding-left: 1.1em;
 }
-summary {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 1fr 24px;
-  cursor: pointer;
-  padding: 22px 0;
-  transition: color var(--motion);
-  font-size: 26px;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary:after {
-  content: "";
-  height: 12px;
-  width: 12px;
-  border-bottom: 1.5px solid;
-  border-right: 1.5px solid;
-  transform: rotate(45deg);
-  margin-bottom: 6px;
-  transition: transform var(--motion);
-}
-details[open] summary:after {
-  transform: rotate(225deg);
-  margin: 6px 0 0;
-}
-#projects summary {
-  grid-template-columns: var(--rail) 1fr 20% 24px;
-}
-#projects summary > span {
-  position: relative;
-}
-.preview {
-  display: none;
-}
-@media (hover: hover) and (min-width: 1050px) {
-  #projects summary {
-    padding: 28px 0 42px;
-  }
-  .preview {
-    display: block;
-    position: absolute;
-    top: 100%;
-    font:
-      14px/1.45 "DM Sans",
-      sans-serif;
-    letter-spacing: 0;
-    color: var(--muted);
-    opacity: 0;
-    transition: opacity var(--motion);
-  }
-  details:not([open]) summary:is(:hover, :focus-visible) .preview {
-    opacity: 1;
-  }
-}
-details > div,
-details ul {
-  margin: 0 0 26px var(--rail);
-  padding: 0;
-}
-details li {
-  margin: 8px 0;
+#awards li + li {
+  margin-top: 8px;
 }
 .roles {
   list-style: none;
@@ -328,9 +303,8 @@ footer .profiles {
     position: relative;
     padding: 44px 0 36px;
   }
-  #about img {
-    display: block;
-    width: min(80%, 320px);
+  .artwork {
+    width: min(100%, 440px);
     margin: 28px auto 0;
   }
   #about p {
@@ -339,8 +313,7 @@ footer .profiles {
   h1 {
     font-size: clamp(54px, 14vw, 78px);
   }
-  h3,
-  summary {
+  h3 {
     font-size: 25px;
   }
   .profiles {
@@ -360,32 +333,28 @@ footer .profiles {
   .split > small {
     margin-bottom: 14px;
   }
-  #projects summary {
-    grid-template-columns: 1fr auto 22px;
-    gap: 8px;
+  #awards h3 {
+    margin-bottom: 16px;
   }
-  #projects summary > span {
-    grid-row: 2;
-    grid-column: 1/3;
+  #about .profiles {
+    margin-right: 0;
+    gap: 6px 16px;
   }
-  #projects summary:after {
-    grid-column: 3;
-    grid-row: 1/3;
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
   }
-  details > div {
-    margin-left: 0;
-  }
-  details ul {
-    margin-left: 18px;
+  #about small {
+    letter-spacing: 0.03em;
   }
   aside p {
     margin: 8px 0 24px;
   }
 }
 @media (max-width: 400px) {
-  header,
-  nav {
-    gap: 10px;
+  #about small {
+    font-size: 10.5px;
   }
   nav a {
     font-size: 12px;
