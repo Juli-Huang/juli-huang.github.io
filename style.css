@@ -165,6 +165,21 @@ small {
   letter-spacing: 0.08em;
   color: var(--muted);
 }
+#about small,
+#publications small,
+#projects small {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+@media (max-width: 520px), (min-width: 721px) and (max-width: 920px) {
+  .degrees bdi {
+    display: block;
+  }
+  .degrees i {
+    display: none;
+  }
+}
 .profiles {
   gap: 10px 25px;
   margin-top: 28px;
@@ -353,9 +368,6 @@ footer .profiles {
   }
 }
 @media (max-width: 400px) {
-  #about small {
-    font-size: 10.5px;
-  }
   nav a {
     font-size: 12px;
   }
