@@ -270,6 +270,21 @@ article div div {
 #awards li + li {
   margin-top: 8px;
 }
+#blogs li {
+  border-top: 1px solid var(--rule);
+  padding: 16px 0;
+  align-items: baseline;
+}
+#blogs li a {
+  font-size: 18px;
+  font-weight: 500;
+}
+#blogs > a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+}
+#blogs ul,
 .roles {
   list-style: none;
   padding: 0;
@@ -348,6 +363,9 @@ footer .profiles {
   .split > small {
     margin-bottom: 14px;
   }
+  #blogs small {
+    margin-bottom: 4px;
+  }
   #awards h3 {
     margin-bottom: 16px;
   }
@@ -367,10 +385,21 @@ footer .profiles {
     margin: 8px 0 24px;
   }
 }
-@media (max-width: 400px) {
-  nav a {
-    font-size: 12px;
+@media (max-width: 440px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
   }
+  nav a:nth-child(3n + 2) {
+    text-align: center;
+  }
+  nav a:nth-child(3n) {
+    text-align: right;
+  }
+}
+@media (max-width: 400px) {
+
   .brand {
     font-size: 26px;
   }
