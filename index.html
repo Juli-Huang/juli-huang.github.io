@@ -33,7 +33,7 @@
           <h1>Juli <i>Huang</i></h1>
           <p>
             I study AI reliability and safety at Stanford. I work on medical
-            imaging and test when patient pushback changes a model’s diagnosis.
+            imaging and study when language models agree with medical misconceptions.
             I also check whether multi-agent systems keep following instructions
             across turns.
           </p>
@@ -271,24 +271,52 @@
           </div>
         </article>
         <article class="split">
-          <small
-            >2026 preprint<span>Sole author · Personal project</span></small
-          >
+          <small>2026 preprint<span>First author · Stanford CS224N</span></small>
           <div>
-            <h3>What Should an Agent Remember?</h3>
+            <h3>Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation</h3>
+            <p>With Michael Li and Jillian Chang</p>
             <p>
-              Does a memory system retrieve evidence better, or does it keep
-              more history? On 470 LongMemEval-S questions, the advantage over
-              recency fell from
-              <strong>33.2 to 4.0 percentage points</strong> in evidence recall
-              when both methods read the same 50 most recent turns.
+              We asked Qwen3.5-2B medical questions with and without a user’s
+              stated belief. When we graded the same 700 answers from the pretrained model five ways, the
+              share marked correct ranged from <strong>21.0% to 73.9%</strong>.
+              Changing the grading model mattered more than switching between
+              the two rubrics.
+            </p>
+            <p>
+              When we raised the limit from 256 to 1,024 tokens, the apparent benefit
+              of fine-tuning shrank under two graders and grew under a third.
+              Human raters have yet to assess these answers.
             </p>
             <div>
-              <a href="https://arxiv.org/abs/2610.00366">Paper</a> ·
-              <a
-                href="https://github.com/TheClassicTechno/MemoryLLMAgentProject"
-                >Code</a
-              >
+              <a href="https://arxiv.org/abs/2612.39972">Paper</a> ·
+              <a href="https://github.com/TheClassicTechno/cs224nresearch/blob/main/posters/latest-poster.pdf">Poster (PDF)</a> ·
+              <a href="https://github.com/TheClassicTechno/cs224nresearch">Code</a>
+            </div>
+          </div>
+        </article>
+        <article class="split">
+          <small>2026 preprint<span>First author · TreeHacks 2025</span></small>
+          <div>
+            <h3>VisionGuard: Can Model Agreement Identify Reliable Driving-Video Answers?</h3>
+            <p>With Jay Yeung, Timothy F. Gao and Tejiri Aror</p>
+            <p>
+              Our driving-video prototype won the Tesla Autonomy Grand Prize at
+              TreeHacks 2025. In a follow-up pilot on 100 ODV-Bench videos, we
+              found one scene where all three models agreed that a light was green for traffic going
+              straight. The answer key said red.
+            </p>
+            <p>
+              We kept Qwen3-VL-4B’s answers fixed and selected 70 to return.
+              Expected error was <strong>23.7%</strong> when we favored answers
+              that stayed consistent across four orderings of the choices,
+              compared with <strong>30.6%</strong> when we favored agreement
+              across models. The estimates depended on how we parsed replies
+              and broke ties.
+            </p>
+            <div>
+              <a href="https://arxiv.org/abs/2612.45739">Paper</a> ·
+              <a href="https://github.com/TheClassicTechno/VisionGuard-AI-for-Safer-Driving">Code and predictions</a> ·
+              <a href="https://devpost.com/software/visionguard-smart-vision-for-smarter-driving">Team write-up &amp; demo</a>
             </div>
           </div>
         </article>
@@ -349,29 +377,6 @@
           </div>
         </article>
         <article class="split">
-          <small>2026 · Stanford CS224N</small>
-          <div>
-            <h3>Medical QA sycophancy</h3>
-            <p>
-              My team studied how reward design affects a model’s willingness to
-              agree with a patient who challenges its answer. We compared
-              supervised fine-tuning and reinforcement learning on medical
-              questions. Our paper examines how the choice of grader and
-              response length limit affect the scores.
-            </p>
-            <a href="https://arxiv.org/abs/2612.39972">Paper (arXiv)</a>
-            ·
-            <a
-              href="https://github.com/TheClassicTechno/cs224nresearch/blob/main/posters/latest-poster.pdf"
-              >Latest poster (PDF)</a
-            >
-            ·
-            <a href="https://github.com/TheClassicTechno/cs224nresearch"
-              >Code</a
-            >
-          </div>
-        </article>
-        <article class="split">
           <small>2025 · Stanford CS229</small>
           <div>
             <h3>Options mispricing</h3>
@@ -387,33 +392,6 @@
             ·
             <a href="https://online.fliphtml5.com/symsyssociety/Machina_issue3/"
               >Paper in Machina, issue 3</a
-            >
-          </div>
-        </article>
-        <article class="split">
-          <small>2025 · TreeHacks</small>
-          <div>
-            <h3>VisionGuard</h3>
-            <p>
-              My team used vision-language models to interpret driver behavior
-              in video footage. We won the Tesla Autonomy Grand Prize at
-              TreeHacks 2025. I later extended the project with experiments
-              on 100 driving videos to see how changing the order of answer
-              choices or removing video frames affected model predictions.
-            </p>
-            <a
-              href="https://github.com/TheClassicTechno/VisionGuard-AI-for-Safer-Driving/blob/main/paper/VisionGuard.pdf"
-              >Paper (PDF)</a
-            >
-            ·
-            <a
-              href="https://github.com/TheClassicTechno/VisionGuard-AI-for-Safer-Driving"
-              >GitHub</a
-            >
-            ·
-            <a
-              href="https://devpost.com/software/visionguard-smart-vision-for-smarter-driving"
-              >Team write-up & demo</a
             >
           </div>
         </article>
