@@ -180,11 +180,15 @@
               (Stanford).
             </p>
             <p>
-              I led development of MACS, a shopping assistant, and audited how
-              we checked whether it followed shoppers’ instructions across
-              turns. The final-turn checker gave full marks to <strong>149 of
-              150 runs</strong>, including nine false passes caused by a
-              fallback that searched free text.
+              I built preference tracking for MACS and helped build the product
+              catalog and SQL filters. To test whether our shopping agent
+              remembered earlier requirements, I cleared its saved preferences
+              between turns while keeping the chat history.
+            </p>
+            <p>
+              I also audited the final-turn checker. It gave full marks to
+              <strong>149 of 150 runs</strong>, including nine false passes
+              caused by a fallback that searched free text.
             </p>
             <div>
               <a href="https://openreview.net/forum?id=qj9vmXVqRY"
@@ -234,9 +238,15 @@
               this project for Stanford CS372.
             </p>
             <p>
-              Across 210 runs on 35 simulated portfolio scenarios, we found no
-              detectable association between CRIT reasoning scores and Sharpe
-              ratios, a measure of risk-adjusted returns (pooled r = 0.07,
+              I built the daily closing-price pipeline and added portfolio
+              metrics to our team’s simulator. I grouped runs by market
+              scenario when estimating uncertainty because several runs shared
+              the same prices.
+            </p>
+            <p>
+              Across 210 runs on 35 simulated scenarios, we found no detectable
+              association between CRIT reasoning scores and Sharpe ratios, a
+              measure of risk-adjusted returns (pooled r = 0.07,
               scenario-clustered 95% CI −0.13 to 0.25).
             </p>
             <div>
@@ -279,16 +289,16 @@
           <div>
             <h3>When Do Attention-Head Ablations Support Causal Claims?</h3>
             <p>
-              On a copying task with GPT-2 small, I compared two ways to
-              identify important attention heads. Zeroing out a head before
-              the output projection and zeroing out a slice after it produced
-              top-five lists with <strong>no overlap</strong>. The projection
-              mixes information from different heads.
+              I designed a copying task and found that my PyTorch hook was
+              zeroing out a mix of attention heads. I moved the hook before the
+              output projection and wrote tests to verify that it isolated the
+              intended head.
             </p>
             <p>
-              In my December follow-up experiments on GPT-2 small, DistilGPT2
-              and Qwen2.5-1.5B-Instruct, the target head’s median signed share
-              of the contribution removed at the scored position was 5–6%.
+              On GPT-2 small, the original and corrected methods picked
+              top-five sets with <strong>no overlap</strong>. I also tested how
+              the rankings changed when I replaced a head’s output with zeros,
+              its mean or a sample from another prompt.
             </p>
             <div>
               <a href="https://github.com/TheClassicTechno/InterpretabilityNLPProject/blob/main/neurips/neurips_2026.pdf">Paper</a> ·
@@ -326,22 +336,26 @@
             <h3>Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation</h3>
             <p>With Michael Li and Jillian Chang</p>
             <p>
-              We graded the same 700 medical answers from pretrained Qwen3.5-2B
-              five ways. With a 1,024-token limit, the share marked correct
-              ranged from <strong>21.0% to 73.9%</strong>. Changing the grading
-              model mattered more than switching between the two rubrics.
+              I coordinated our CS224N experiments, built the Modal evaluation
+              infrastructure, implemented the DPO training pipeline and
+              fine-tuned Qwen models. I then extended the study to test how
+              graders, rubrics and response limits affected the results.
             </p>
             <p>
-              When we raised the answer limit from 256 to 1,024 tokens, the
-              estimated benefit of fine-tuning shrank under two graders and
-              grew under a third. The evidence weakened when we excluded
-              questions that also appeared in training. In a
-              <a href="https://github.com/TheClassicTechno/cs224nresearch/tree/main/analysis/jan01">January follow-up</a>,
-              GPT-5-nano changed 154 verdicts on the pretrained model’s
-              responses, but the total number it accepted rose by just two.
+              I compared five grading configurations on the same 700 medical
+              answers from pretrained Qwen3.5-2B. At a 1,024-token limit, the share marked correct
+              ranged from <strong>21.0% to 73.9%</strong>. Switching graders
+              mattered more than switching rubrics.
+            </p>
+            <p>
+              I also checked for overlap between training and evaluation
+              questions. Removing 44 matches weakened the evidence that graders
+              disagreed about how the response limit affected the benefit of
+              fine-tuning.
             </p>
             <div>
               <a href="https://arxiv.org/abs/2612.39972">Paper</a> ·
+              <a href="https://github.com/TheClassicTechno/cs224nresearch/tree/main/analysis/jan01">January audit</a> ·
               <a href="https://julihuang.substack.com/p/one-llm-got-74-accuracy-on-a-medical">Blog post</a> ·
               <a href="https://github.com/TheClassicTechno/cs224nresearch/blob/main/posters/latest-poster.pdf">Poster (PDF)</a> ·
               <a href="https://github.com/TheClassicTechno/cs224nresearch">Code</a>
@@ -368,17 +382,17 @@
             <h3>VisionGuard: Can Model Agreement Identify Reliable Driving-Video Answers?</h3>
             <p>With Jay Yeung, Timothy F. Gao and Tejiri Aror</p>
             <p>
-              Our driving-video prototype won the Autonomy Grand Prize at
-              TreeHacks 2025. In a follow-up pilot on 100 ODV-Bench videos, all
-              three models called one traffic light green for straight traffic.
-              The answer key said red.
+              I tested scene-by-scene prompts for our driving-video prototype,
+              which won the Autonomy Grand Prize at TreeHacks 2025. I later
+              designed and ran a pilot on 100 ODV-Bench videos, varying the
+              order of the answer choices and the frames each model saw.
             </p>
             <p>
-              We selected 70 of Qwen3-VL-4B’s 94 valid answers. Expected error was
-              <strong>23.7%</strong> when we ranked answers by consistency
-              across four choice orders and <strong>30.6%</strong> when we
+              I selected 70 of Qwen3-VL-4B’s 94 valid answers. Expected error
+              was <strong>23.7%</strong> when I ranked answers by consistency
+              across four choice orders and <strong>30.6%</strong> when I
               ranked them by agreement across models. The estimates depended on
-              how we parsed replies and broke ties.
+              how I parsed replies and broke ties.
             </p>
             <div>
               <a href="https://arxiv.org/abs/2612.45739">Paper</a> ·
@@ -415,11 +429,16 @@
               >.
             </p>
             <p>
-              Our 3D conditional autoencoder, CAE3D, predicted cerebral blood
-              flow after acetazolamide from baseline MRI. It had the lowest
-              whole-brain mean absolute error in our comparison, yet it
-              underestimated the average increase across vascular territories.
-              It predicted <strong>16.6%</strong> where we measured
+              I extended the lab’s work from a single MRI slice to the whole
+              brain. I used MONAI’s U-Net to build the training pipeline for CAE3D, a 3D
+              conditional autoencoder, and compared 11 models for predicting
+              blood flow after acetazolamide from baseline MRI.
+            </p>
+            <p>
+              CAE3D had the lowest whole-brain mean absolute error in our
+              comparison. When I evaluated individual vascular territories, I
+              found it underestimated the average increase in blood flow,
+              predicting <strong>16.6%</strong> where we measured
               <strong>25.8%</strong>.
             </p>
             <div>
