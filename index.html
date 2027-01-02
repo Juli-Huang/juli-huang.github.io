@@ -180,10 +180,11 @@
               (Stanford).
             </p>
             <p>
-              I led development of MACS, a shopping assistant that remembers
-              preferences across turns, and audited its verifier. The checker
-              gave 149 of 150 runs a perfect score, even when the agent violated
-              a shopper’s constraint.
+              I led development of MACS, a shopping assistant, and audited how
+              we checked whether it followed shoppers’ instructions across
+              turns. The final-turn checker gave full marks to <strong>149 of
+              150 runs</strong>, including nine false passes caused by a
+              fallback that searched free text.
             </p>
             <div>
               <a href="https://openreview.net/forum?id=qj9vmXVqRY"
@@ -234,8 +235,9 @@
             </p>
             <p>
               Across 210 runs on 35 simulated portfolio scenarios, we found no
-              detectable association between reasoning scores and Sharpe ratios
-              (pooled r = 0.07, scenario-clustered 95% CI −0.13 to 0.25).
+              detectable association between CRIT reasoning scores and Sharpe
+              ratios, a measure of risk-adjusted returns (pooled r = 0.07,
+              scenario-clustered 95% CI −0.13 to 0.25).
             </p>
             <div>
               <a
@@ -277,15 +279,21 @@
           <div>
             <h3>When Do Attention-Head Ablations Support Causal Claims?</h3>
             <p>
-              In my December 2026 experiments, the target head’s median share of
-              the contribution removed by naive post-projection ablation was
-              just <strong>5–6%</strong> across GPT-2, DistilGPT2 and Qwen2.5.
-              On GPT-2, replacing heads with position-specific means selected
-              the same five heads as resampling. Zero ablation selected a
-              different set.
+              On a copying task with GPT-2 small, I compared two ways to
+              identify important attention heads. Zeroing out a head before
+              the output projection and zeroing out a slice after it produced
+              top-five lists with <strong>no overlap</strong>. The projection
+              mixes information from different heads.
+            </p>
+            <p>
+              In my December follow-up experiments on GPT-2 small, DistilGPT2
+              and Qwen2.5-1.5B-Instruct, the target head’s median signed share
+              of the contribution removed at the scored position was 5–6%.
             </p>
             <div>
-              <a href="https://arxiv.org/abs/2610.00373">Paper</a> ·
+              <a href="https://github.com/TheClassicTechno/InterpretabilityNLPProject/blob/main/neurips/neurips_2026.pdf">Paper</a> ·
+              <a href="https://arxiv.org/abs/2610.00373">arXiv</a> ·
+              <a href="https://github.com/TheClassicTechno/InterpretabilityNLPProject#revision-experiments-dec-2026">Follow-up experiments</a> ·
               <a
                 href="https://github.com/TheClassicTechno/InterpretabilityNLPProject/blob/main/posters/latest-poster.pdf"
                 >Latest poster (PDF)</a
@@ -318,19 +326,23 @@
             <h3>Who Grades the Answer? Judge Choice and Token Budgets in Medical Sycophancy Evaluation</h3>
             <p>With Michael Li and Jillian Chang</p>
             <p>
-              We asked Qwen3.5-2B medical questions with and without a user’s
-              stated belief. When we graded the same 700 answers from the pretrained model five ways, the
-              share marked correct ranged from <strong>21.0% to 73.9%</strong>.
-              Changing the grading model mattered more than switching between
-              the two rubrics.
+              We graded the same 700 medical answers from pretrained Qwen3.5-2B
+              five ways. With a 1,024-token limit, the share marked correct
+              ranged from <strong>21.0% to 73.9%</strong>. Changing the grading
+              model mattered more than switching between the two rubrics.
             </p>
             <p>
-              When we raised the limit from 256 to 1,024 tokens, the apparent benefit
-              of fine-tuning shrank under two graders and grew under a third.
-              Human raters have yet to assess these answers.
+              When we raised the answer limit from 256 to 1,024 tokens, the
+              estimated benefit of fine-tuning shrank under two graders and
+              grew under a third. The evidence weakened when we excluded
+              questions that also appeared in training. In a
+              <a href="https://github.com/TheClassicTechno/cs224nresearch/tree/main/analysis/jan01">January follow-up</a>,
+              GPT-5-nano changed 154 verdicts on the pretrained model’s
+              responses, but the total number it accepted rose by just two.
             </p>
             <div>
               <a href="https://arxiv.org/abs/2612.39972">Paper</a> ·
+              <a href="https://julihuang.substack.com/p/one-llm-got-74-accuracy-on-a-medical">Blog post</a> ·
               <a href="https://github.com/TheClassicTechno/cs224nresearch/blob/main/posters/latest-poster.pdf">Poster (PDF)</a> ·
               <a href="https://github.com/TheClassicTechno/cs224nresearch">Code</a>
               ·
@@ -356,18 +368,17 @@
             <h3>VisionGuard: Can Model Agreement Identify Reliable Driving-Video Answers?</h3>
             <p>With Jay Yeung, Timothy F. Gao and Tejiri Aror</p>
             <p>
-              Our driving-video prototype won the Tesla Autonomy Grand Prize at
-              TreeHacks 2025. In a follow-up pilot on 100 ODV-Bench videos, we
-              found one scene where all three models agreed that a light was green for traffic going
-              straight. The answer key said red.
+              Our driving-video prototype won the Autonomy Grand Prize at
+              TreeHacks 2025. In a follow-up pilot on 100 ODV-Bench videos, all
+              three models called one traffic light green for straight traffic.
+              The answer key said red.
             </p>
             <p>
-              We kept Qwen3-VL-4B’s answers fixed and selected 70 to return.
-              Expected error was <strong>23.7%</strong> when we favored answers
-              that stayed consistent across four orderings of the choices,
-              compared with <strong>30.6%</strong> when we favored agreement
-              across models. The estimates depended on how we parsed replies
-              and broke ties.
+              We selected 70 of Qwen3-VL-4B’s 94 valid answers. Expected error was
+              <strong>23.7%</strong> when we ranked answers by consistency
+              across four choice orders and <strong>30.6%</strong> when we
+              ranked them by agreement across models. The estimates depended on
+              how we parsed replies and broke ties.
             </p>
             <div>
               <a href="https://arxiv.org/abs/2612.45739">Paper</a> ·
@@ -404,10 +415,12 @@
               >.
             </p>
             <p>
-              Our 3D conditional autoencoder predicted post-acetazolamide blood
-              flow from baseline MRI. It had the lowest whole-brain mean
-              absolute error among the 11 models I compared, yet underestimated
-              the average regional increase in blood flow.
+              Our 3D conditional autoencoder, CAE3D, predicted cerebral blood
+              flow after acetazolamide from baseline MRI. It had the lowest
+              whole-brain mean absolute error in our comparison, yet it
+              underestimated the average increase across vascular territories.
+              It predicted <strong>16.6%</strong> where we measured
+              <strong>25.8%</strong>.
             </p>
             <div>
               <a href="https://proceedings.mlr.press/v340/huang26b.html"
@@ -598,6 +611,12 @@
         <h2>Blogs</h2>
         <ul>
           <li class="split">
+            <small><time datetime="2027-01-02">Jan 2, 2027</time></small>
+            <a href="https://julihuang.substack.com/p/one-llm-got-74-accuracy-on-a-medical"
+              >One LLM Got 74% Accuracy on a Medical QA dataset. But then it also got 21%.</a
+            >
+          </li>
+          <li class="split">
             <small><time datetime="2026-12-28">Dec 28, 2026</time></small>
             <a href="https://julihuang.substack.com/p/can-an-ai-model-understand-whats"
               >Can an AI Model Understand What’s Happening on the Road?</a
@@ -704,7 +723,7 @@
           <h3>Engineering & hackathons</h3>
           <ul>
             <li>
-              TreeHacks · Tesla Autonomy Grand Prize, top three of 260+ teams.
+              TreeHacks 2025 · Autonomy Grand Prize and Tesla Excellence Prize.
               First place in the accompanying Kaggle contest.
             </li>
             <li>
