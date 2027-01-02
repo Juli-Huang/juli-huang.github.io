@@ -263,12 +263,20 @@ article div div,
 article div div {
   margin-top: 14px;
 }
+.research-poster,
 .research-slides {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   margin-top: 18px;
   border: 0;
+}
+.research-poster {
+  aspect-ratio: 1729 / 2552;
+}
+.research-poster img {
+  display: block;
+  width: 100%;
 }
 #awards ul {
   margin: 0;
